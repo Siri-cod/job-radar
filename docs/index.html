@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Radar</title>
+<style>
+:root{--bg:#0e1116;--card:#171b22;--line:#262c36;--fg:#e6edf3;--dim:#8b949e;
+      --hot:#f85149;--new:#3fb950;--acc:#58a6ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+     font:15px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;
+      padding:10px 14px;min-width:96px}
+.stat b{display:block;font-size:20px}.stat span{color:var(--dim);font-size:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+input,select{background:var(--card);border:1px solid var(--line);color:var(--fg);
+             border-radius:8px;padding:8px 10px;font-size:14px}
+input[type=search]{flex:1;min-width:200px}
+.plat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.plat a{background:var(--card);border:1px solid var(--line);color:var(--acc);
+        text-decoration:none;font-size:13px;padding:6px 11px;border-radius:999px}
+.plat a:hover{border-color:var(--acc)}
+.job{background:var(--card);border:1px solid var(--line);border-radius:12px;
+     padding:14px 16px;margin-bottom:10px}
+.job.isnew{border-color:#2ea04366;box-shadow:inset 3px 0 0 var(--new)}
+.jt{font-size:16px;font-weight:600;margin:0 0 4px}
+.jt a{color:var(--fg);text-decoration:none}.jt a:hover{color:var(--acc)}
+.meta{color:var(--dim);font-size:13px;display:flex;gap:10px;flex-wrap:wrap}
+.tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:999px;
+     padding:2px 8px;color:var(--dim)}
+.badge{font-size:11px;border-radius:999px;padding:2px 8px;font-weight:600}
+.b-new{background:#2ea04326;color:var(--new)}
+.b-hot{background:#f8514926;color:var(--hot)}
+.b-score{background:#58a6ff22;color:var(--acc)}
+.apply{float:right;background:var(--acc);color:#04121f;text-decoration:none;
+       font-size:13px;font-weight:600;padding:6px 14px;border-radius:8px}
+.empty{color:var(--dim);text-align:center;padding:48px 0}
+</style></head><body><div class="wrap">
+<h1>Job Radar</h1>
+<div class="sub">最近更新：2026-12-05 08:41 UTC · 每小时自动抓取 · 数据源：公司官网 ATS + 免费公开岗位 API</div>
+<div class="stats">
+  <div class="stat"><b id="s-total">0</b><span>符合条件</span></div>
+  <div class="stat"><b id="s-24h" style="color:var(--hot)">0</b><span>24 小时内</span></div>
+  <div class="stat"><b id="s-new" style="color:var(--new)">0</b><span>本次新增</span></div>
+  <div class="stat"><b id="s-src">0</b><span>数据源</span></div>
+</div>
+<div class="plat"><a href="https://www.linkedin.com/jobs/search/?keywords=AI%20Engineer&location=Germany&f_TPR=r86400&sortBy=DD" target="_blank" rel="noopener">LinkedIn · AI Engineer · 24h</a><a href="https://www.stepstone.de/jobs/AI-Engineer?sort=2&ag=age_1" target="_blank" rel="noopener">StepStone · AI Engineer · 24h</a><a href="https://de.indeed.com/jobs?q=AI%20Engineer&l=Germany&fromage=1&sort=date" target="_blank" rel="noopener">Indeed · AI Engineer · 24h</a><a href="https://www.xing.com/jobs/search?keywords=AI%20Engineer&sort=date" target="_blank" rel="noopener">Xing · AI Engineer · 24h</a><a href="https://www.linkedin.com/jobs/search/?keywords=Machine%20Learning%20Engineer&location=Germany&f_TPR=r86400&sortBy=DD" target="_blank" rel="noopener">LinkedIn · Machine Learning Engineer · 24h</a><a href="https://www.stepstone.de/jobs/Machine-Learning-Engineer?sort=2&ag=age_1" target="_blank" rel="noopener">StepStone · Machine Learning Engineer · 24h</a><a href="https://de.indeed.com/jobs?q=Machine%20Learning%20Engineer&l=Germany&fromage=1&sort=date" target="_blank" rel="noopener">Indeed · Machine Learning Engineer · 24h</a><a href="https://www.xing.com/jobs/search?keywords=Machine%20Learning%20Engineer&sort=date" target="_blank" rel="noopener">Xing · Machine Learning Engineer · 24h</a><a href="https://www.linkedin.com/jobs/search/?keywords=Data%20Scientist&location=Germany&f_TPR=r86400&sortBy=DD" target="_blank" rel="noopener">LinkedIn · Data Scientist · 24h</a><a href="https://www.stepstone.de/jobs/Data-Scientist?sort=2&ag=age_1" target="_blank" rel="noopener">StepStone · Data Scientist · 24h</a><a href="https://de.indeed.com/jobs?q=Data%20Scientist&l=Germany&fromage=1&sort=date" target="_blank" rel="noopener">Indeed · Data Scientist · 24h</a><a href="https://www.xing.com/jobs/search?keywords=Data%20Scientist&sort=date" target="_blank" rel="noopener">Xing · Data Scientist · 24h</a><a href="https://www.linkedin.com/jobs/search/?keywords=Data%20Analyst&location=Germany&f_TPR=r86400&sortBy=DD" target="_blank" rel="noopener">LinkedIn · Data Analyst · 24h</a><a href="https://www.stepstone.de/jobs/Data-Analyst?sort=2&ag=age_1" target="_blank" rel="noopener">StepStone · Data Analyst · 24h</a><a href="https://de.indeed.com/jobs?q=Data%20Analyst&l=Germany&fromage=1&sort=date" target="_blank" rel="noopener">Indeed · Data Analyst · 24h</a><a href="https://www.xing.com/jobs/search?keywords=Data%20Analyst&sort=date" target="_blank" rel="noopener">Xing · Data Analyst · 24h</a><a href="https://www.linkedin.com/jobs/search/?keywords=Data%20Engineer&location=Germany&f_TPR=r86400&sortBy=DD" target="_blank" rel="noopener">LinkedIn · Data Engineer · 24h</a><a href="https://www.stepstone.de/jobs/Data-Engineer?sort=2&ag=age_1" target="_blank" rel="noopener">StepStone · Data Engineer · 24h</a><a href="https://de.indeed.com/jobs?q=Data%20Engineer&l=Germany&fromage=1&sort=date" target="_blank" rel="noopener">Indeed · Data Engineer · 24h</a><a href="https://www.xing.com/jobs/search?keywords=Data%20Engineer&sort=date" target="_blank" rel="noopener">Xing · Data Engineer · 24h</a></div>
+<div class="bar">
+  <input type="search" id="q" placeholder="搜索职位 / 公司 / 地点…">
+  <select id="fresh">
+    <option value="9999">全部时间</option>
+    <option value="24">24 小时内</option>
+    <option value="72">3 天内</option>
+    <option value="168" selected>7 天内</option>
+  </select>
+  <select id="src"><option value="">全部来源</option></select>
+  <select id="sort">
+    <option value="score">按匹配度排序</option>
+    <option value="date">按发布时间排序</option>
+  </select>
+</div>
+<div id="list"></div>
+</div>
+<script>
+const JOBS = [{"title": "Data & ML Engineer", "company": "Beo Energy", "location": "Munich", "url": "https://www.arbeitnow.com/jobs/companies/beo-energy/data-ml-engineer-munich-114679", "source": "arbeitnow", "posted_at": "2026-12-05T00:40:16+00:00", "remote": false, "tags": ["Tech", "Full Time"], "employment_type": "", "score": 58, "reasons": ["职位匹配: ml engineer", "未要求德语", "经验要求 3 年", "目标城市: Munich", "+6 english speaking", "+4 python", "+4 sql", "+2 rag", "+2 spark", "+2 aws", "+2 docker", "24 小时内发布"], "first_seen": "2026-12-05T08:41:18.323652+00:00", "is_new": true, "reject_reason": "", "fingerprint": "a2f434fa7fd5b457", "age_hours": 8.0}, {"title": "Data Engineer H/F", "company": "capco", "location": "Germany", "url": "https://www.arbeitnow.fr/jobs/companies/capco/data-engineer-h-f-169945", "source": "arbeitnow", "posted_at": "2026-12-04T15:55:25+00:00", "remote": false, "tags": ["Tech & Engineering"], "employment_type": "", "score": 55, "reasons": ["职位匹配: data engineer", "未要求德语", "未标明经验年限", "目标国家: Germany", "+4 python", "+4 sql", "+2 spark", "+3 dbt", "+2 snowflake", "+2 databricks", "+2 aws", "+2 gcp", "+2 azure", "24 小时内发布"], "first_seen": "2026-10-16T02:30:20.074212+00:00", "is_new": false, "reject_reason": "", "fingerprint": "77fdc93261aed375", "age_hours": 16.8}, {"title": "Junior Data Engineer", "company": "IG&H", "location": "Utrecht, Utrecht, Nederland", "url": "https://www.arbeitnow.nl/jobs/companies/igh/junior-data-engineer-utrecht-217872", "source": "arbeitnow", "posted_at": "2026-12-04T06:31:12+00:00", "remote": false, "tags": ["Data & AI", "Entry", "fulltime fixed term"], "employment_type": "", "score": 51, "reasons": ["职位匹配: data engineer", "未要求德语", "未标明经验年限", "目标国家: DE", "+5 junior", "+4 python", "+4 sql", "+2 rag", "+2 spark", "+2 snowflake", "+2 databricks", "+2 azure"], "first_seen": "2026-10-14T22:54:36.092051+00:00", "is_new": false, "reject_reason": "", "fingerprint": "2afec370ab180fb7", "age_hours": 26.2}, {"title": "Applied Data Scientist - Agentic AI Squad", "company": "Nory", "location": "UK - Remote", "url": "https://www.arbeitnow.co.uk/jobs/companies/nory/remote-applied-data-scientist-agentic-ai-squad-60140", "source": "arbeitnow", "posted_at": "2026-12-05T06:40:13+00:00", "remote": false, "tags": ["Builders", "Full Time"], "employment_type": "", "score": 50, "reasons": ["职位匹配: data scientist", "未要求德语", "未标明经验年限", "远程岗位", "+5 visa", "+5 sponsorship", "+4 python", "+3 llm", "+2 aws", "24 小时内发布"], "first_seen": "2026-12-05T08:41:18.323858+00:00", "is_new": true, "reject_reason": "", "fingerprint": "5aa338e63078c715", "age_hours": 2.0}, {"title": "Forward Deployed AI Engineer (m/f/d) – Multi-Agent Systems & AI Venture Building", "company": "advanced engineering GmbH", "location": "Munich", "url": "https://www.arbeitnow.com/jobs/companies/advanced-engineering-gmbh/forward-deployed-ai-engineer-multi-agent-systems-ai-venture-building-munich-164023", "source": "arbeitnow", "posted_at": "2026-12-03T15:30:58+00:00", "remote": false, "tags": ["Data Scientist", "Permanent employment (unbefristeter arbeitsvertrag)", "professional / experienced"], "employment_type": "", "score": 50, "reasons": ["职位匹配: ai engineer", "未要求德语", "未标明经验年限", "目标城市: Munich", "+6 english speaking", "+5 german is a plus", "+4 python", "+3 llm", "+2 rag"], "first_seen": "2026-12-04T08:50:04.219398+00:00", "is_new": false, "reject_reason": "", "fingerprint": "03aa8d45519c0550", "age_hours": 41.2}, {"title": "Data Engineer/Analyst", "company": "capco", "location": "Germany", "url": "https://www.arbeitnow.ch/jobs/companies/capco/data-engineer-analyst-218518", "source": "arbeitnow", "posted_at": "2026-12-04T15:55:25+00:00", "remote": false, "tags": ["Data & Analytics"], "employment_type": "", "score": 49, "reasons": ["职位匹配: data engineer", "未要求德语", "未标明经验年限", "目标国家: Germany", "+4 python", "+4 sql", "+2 rag", "+3 dbt", "+2 snowflake", "+2 databricks", "24 小时内发布"], "first_seen": "2026-12-04T17:37:24.178607+00:00", "is_new": false, "reject_reason": "", "fingerprint": "77305d9d166cbc7c", "age_hours": 16.8}, {"title": "AI Engineer", "company": "Manychat", "location": "Amsterdam, Netherlands", "url": "https://www.arbeitnow.nl/jobs/companies/manychat/ai-engineer-amsterdam-netherlands-290954", "source": "arbeitnow", "posted_at": "2026-12-04T21:40:28+00:00", "remote": false, "tags": ["Technology", "Full Time"], "employment_type": "", "score": 47, "reasons": ["职位匹配: ai engineer", "未要求德语", "未标明经验年限", "目标城市: Amsterdam", "+4 relocation", "+4 python", "+3 llm", "+2 rag", "24 小时内发布"], "first_seen": "2026-12-05T00:27:13.214780+00:00", "is_new": false, "reject_reason": "", "fingerprint": "f7eb27e93c5de789", "age_hours": 11.0}, {"title": "Analytics Engineer - Global Fraud Prevention", "company": "sumup", "location": "Berlin, Germany", "url": "https://sumup.com/careers/positions/8938524002?gh_jid=8938524002", "source": "greenhouse", "posted_at": "2026-12-02T05:44:26-05:00", "remote": false, "tags": [], "employment_type": "", "score": 47, "reasons": ["职位匹配: analytics engineer", "未要求德语", "未标明经验年限", "目标城市: Berlin", "+4 python", "+3 dbt", "+3 airflow", "+2 snowflake", "+2 aws", "公司官网直发"], "first_seen": "2026-12-02T12:07:11.979963+00:00", "is_new": false, "reject_reason": "", "fingerprint": "3f3cc0ec4d2d558e", "age_hours": 69.9}, {"title": "Systems & AI Engineer (m/w/d)", "company": "Volcura GmbH", "location": "Oberhaching", "url": "https://www.arbeitnow.com/jobs/companies/volcura-gmbh/systems-ai-engineer-oberhaching-495679", "source": "arbeitnow", "posted_at": "2026-12-04T17:00:50+00:00", "remote": false, "tags": ["Data Scientist", "Unbefristeter arbeitsvertrag", "berufserfahren"], "employment_type": "", "score": 46, "reasons": ["职位匹配: ai engineer", "未要求德语", "未标明经验年限", "目标国家: CH", "+6 english speaking", "+4 python", "+2 rag", "+2 docker", "24 小时内发布"], "first_seen": "2026-12-05T00:27:13.214935+00:00", "is_new": false, "reject_reason": "", "fingerprint": "48282e3a85b0e98c", "age_hours": 15.7}, {"title": "AI Data Engineer - 6 to 12 Months Contract", "company": "Belmont Lavan Ltd", "location": "Veldhoven, Netherlands", "url": "https://www.arbeitnow.nl/jobs/companies/belmont-lavan-ltd/ai-data-engineer-6-to-12-months-contract-veldhoven-482975", "source": "arbeitnow", "posted_at": "2026-12-04T07:20:13+00:00", "remote": false, "tags": ["Information Technology", "Information Technology and Services", "Contract", "mid-senior"], "employment_type": "", "score": 46, "reasons": ["职位匹配: data engineer", "未要求德语", "未标明经验年限", "目标国家: Netherlands", "+6 english speaking", "+4 python", "+4 sql", "+2 databricks", "+2 azure"], "first_seen": "2026-12-04T08:50:04.219608+00:00", "is_new": false, "reject_reason": "", "fingerprint": "007eeb2474534441", "age_hours": 25.4}, {"title": "Partial Discharge Data Scientist", "company": "Optics11", "location": "Amsterdam, Noord-Holland, Netherlands", "url": "https://www.arbeitnow.nl/jobs/companies/optics11/partial-discharge-data-scientist-amsterdam-394999", "source": "arbeitnow", "posted_at": "2026-12-04T06:31:12+00:00", "remote": false, "tags": ["R&D", "Mid", "fulltime permanent"], "employment_type": "", "score": 46, "reasons": ["职位匹配: data scientist", "未要求德语", "经验要求 3 年", "目标城市: Amsterdam", "+4 python", "+3 pytorch", "+3 tensorflow", "+2 scikit-learn", "+2 rag"], "first_seen": "2026-10-14T22:54:36.092238+00:00", "is_new": false, "reject_reason": "", "fingerprint": "b262160ff10ec42d", "age_hours": 26.2}, {"title": "Medior Data Engineer", "company": "IG&H", "location": "Utrecht, Utrecht, Nederland", "url": "https://www.arbeitnow.nl/jobs/companies/igh/medior-data-engineer-utrecht-137954", "source": "arbeitnow", "posted_at": "2026-12-04T06:31:12+00:00", "remote": false, "tags": ["Data & AI", "Mid", "fulltime permanent"], "employment_type": "", "score": 46, "reasons": ["职位匹配: data engineer", "未要求德语", "未标明经验年限", "目标国家: DE", "+4 python", "+4 sql", "+2 rag", "+2 spark", "+2 snowflake", "+2 databricks", "+2 azure"], "first_seen": "2026-10-14T22:54:36.092254+00:00", "is_new": false, "reject_reason": "", "fingerprint": "d297d88d5980f12a", "age_hours": 26.2}, {"title": "Junior Agentic AI Engineer", "company": "Itility B.V.", "location": "Eindhoven, Noord-Brabant, Netherlands", "url": "https://www.arbeitnow.nl/jobs/companies/itility-bv/junior-agentic-ai-engineer-eindhoven-493298", "source": "arbeitnow", "posted_at": "2026-12-04T00:31:38+00:00", "remote": false, "tags": ["Software & AI", "Entry", "fulltime fixed term"], "employment_type": "", "score": 46, "reasons": ["职位匹配: ai engineer", "未要求德语", "未标明经验年限", "目标国家: Netherlands", "+5 junior", "+4 python", "+3 langchain", "+2 rag", "+2 aws", "+2 azure"], "first_seen": "2026-12-04T08:50:04.219658+00:00", "is_new": false, "reject_reason": "", "fingerprint": "48e8214fea7cc2dd", "age_hours": 32.2}, {"title": "AI Engineer", "company": "Knowunity GmbH", "location": "Berlin", "url": "https://www.arbeitnow.com/jobs/companies/knowunity-gmbh/ai-engineer-berlin-214580", "source": "arbeitnow", "posted_at": "2026-12-03T21:40:12+00:00", "remote": false, "tags": ["Engineering", "Full Time"], "employment_type": "", "score": 45, "reasons": ["职位匹配: ai engineer", "未要求德语", "未标明经验年限", "目标城市: Berlin", "+4 sql", "+3 llm", "+3 dbt", "+2 bigquery", "+2 aws", "+1 kubernetes"], "first_seen": "2026-12-04T08:50:04.219692+00:00", "is_new": false, "reject_reason": "", "fingerprint": "a709881f2bbce175", "age_hours": 35.0}, {"title": "Data Engineer", "company": "Centric", "location": "Amsterdam, Noord-Holland, Nederland", "url": "https://www.arbeitnow.nl/jobs/companies/centric/data-engineer-amsterdam-177259", "source": "arbeitnow", "posted_at": "2026-12-03T21:51:50+00:00", "remote": false, "tags": ["Cloud", "Mid", "fulltime fixed term"], "employment_type": "", "score": 44, "reasons": ["职位匹配: data engineer", "未要求德语", "未标明经验年限", "目标城市: Amsterdam", "+4 python", "+4 sql", "+2 rag", "+2 databricks", "+2 azure"], "first_seen": "2026-10-14T22:54:36.092275+00:00", "is_new": false, "reject_reason": "", "fingerprint": "b6c3c3bba6cecd1c", "age_hours": 34.8}, {"title": "Stagiaire Data Analyst – Reporting & Automatisation H/F", "company": "Agence du Numérique en Santé", "location": "Paris, Île-de-France, France", "url": "https://www.arbeitnow.fr/jobs/companies/agence-du-numerique-en-sante/stagiaire-data-analyst-reporting-automatisation-h-f-paris-104423", "source": "arbeitnow", "posted_at": "2026-12-05T00:31:41+00:00", "remote": false, "tags": ["DEII - Régulation et Conformité - Référencement et certification", "Student college", "internship"], "employment_type": "", "score": 43, "reasons": ["职位匹配: data analyst", "未要求德语", "未标明经验年限", "目标国家: DE", "+4 python", "+4 sql", "+3 tableau", "24 小时内发布"], "first_seen": "2026-12-05T08:41:18.323999+00:00", "is_new": true, "reject_reason": "", "fingerprint": "3753c9d6e13a187c", "age_hours": 8.2}, {"title": "Applied AI Engineer, Digital Natives", "company": "OpenAI", "location": "Munich, Germany", "url": "https://www.arbeitnow.com/jobs/companies/openai/applied-ai-engineer-digital-natives-munich-469558", "source": "arbeitnow", "posted_at": "2026-12-04T15:40:15+00:00", "remote": false, "tags": ["Go To Market", "Full Time"], "employment_type": "", "score": 42, "reasons": ["职位匹配: ai engineer", "未要求德语", "未标明经验年限", "目标城市: Munich", "+4 relocation", "+4 python", "24 小时内发布"], "first_seen": "2026-10-14T19:54:20.264402+00:00", "is_new": false, "reject_reason": "", "fingerprint": "9d65a394b5f41f96", "age_hours": 17.0}, {"title": "Data Scientist", "company": "Kayak", "location": "Zurich Office", "url": "https://www.arbeitnow.ch/jobs/companies/kayak/data-scientist-zurich-444246", "source": "arbeitnow", "posted_at": "2026-12-02T15:40:14+00:00", "remote": false, "tags": ["Cost Centers", "Full Time"], "employment_type": "", "score": 40, "reasons": ["职位匹配: data scientist", "未要求德语", "未标明经验年限", "目标城市: Zurich", "+3 pytorch", "+2 rag", "+3 airflow", "+2 docker"], "first_seen": "2026-10-13T08:47:09.827392+00:00", "is_new": false, "reject_reason": "", "fingerprint": "e77421722fa88906", "age_hours": 65.0}, {"title": "Computer Vision Engineer (VIO)", "company": "Harmattan Ai", "location": "Zurich", "url": "https://www.arbeitnow.ch/jobs/companies/harmattan-ai/computer-vision-engineer-vio-zurich-395427", "source": "arbeitnow", "posted_at": "2026-12-05T00:40:20+00:00", "remote": false, "tags": ["R&D", "Full Time"], "employment_type": "", "score": 38, "reasons": ["职位匹配: computer vision engineer", "未要求德语", "未标明经验年限", "目标城市: Zurich", "+4 python", "24 小时内发布"], "first_seen": "2026-10-14T19:54:20.264226+00:00", "is_new": false, "reject_reason": "", "fingerprint": "f1fbf84f6a00e5fe", "age_hours": 8.0}, {"title": "Machine Learning Engineer - LLMs", "company": "Prosus", "location": "Amsterdam", "url": "https://www.arbeitnow.nl/jobs/companies/prosus/machine-learning-engineer-llms-amsterdam-257527", "source": "arbeitnow", "posted_at": "2026-12-03T18:40:15+00:00", "remote": false, "tags": ["AI Lab", "Full Time"], "employment_type": "", "score": 35, "reasons": ["职位匹配: machine learning engineer", "未要求德语", "经验要求 3 年", "目标城市: Amsterdam", "+3 llm"], "first_seen": "2026-10-13T16:38:27.507634+00:00", "is_new": false, "reject_reason": "", "fingerprint": "a4ed9f3b315cc622", "age_hours": 38.0}, {"title": "Machine Learning Engineer (Detect & Track Distillation)", "company": "Harmattan Ai", "location": "Zurich", "url": "https://www.arbeitnow.ch/jobs/companies/harmattan-ai/machine-learning-engineer-detect-track-distillation-zurich-187042", "source": "arbeitnow", "posted_at": "2026-12-03T03:43:57+00:00", "remote": false, "tags": ["R&D", "Full Time"], "employment_type": "", "score": 35, "reasons": ["职位匹配: machine learning engineer", "未要求德语", "未标明经验年限", "目标城市: Zurich", "+5 junior"], "first_seen": "2026-12-03T15:28:16.851725+00:00", "is_new": false, "reject_reason": "", "fingerprint": "b37e5c99ea368f80", "age_hours": 53.0}];
+const $ = s => document.querySelector(s);
+const esc = s => (s||"").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago = h => h>=9999 ? "时间未知" : h<1 ? "刚刚" : h<24 ? Math.round(h)+" 小时前"
+                 : Math.round(h/24)+" 天前";
+
+const srcs = [...new Set(JOBS.map(j=>j.source))].sort();
+srcs.forEach(s => $("#src").insertAdjacentHTML("beforeend", `<option value="${s}">${s}</option>`));
+$("#s-src").textContent = srcs.length;
+$("#s-24h").textContent = JOBS.filter(j=>j.age_hours<=24).length;
+$("#s-new").textContent = JOBS.filter(j=>j.is_new).length;
+
+function render(){
+  const q = $("#q").value.toLowerCase().trim();
+  const maxAge = +$("#fresh").value, src = $("#src").value, sort = $("#sort").value;
+  let rows = JOBS.filter(j =>
+    j.age_hours <= maxAge &&
+    (!src || j.source === src) &&
+    (!q || (j.title+" "+j.company+" "+j.location).toLowerCase().includes(q)));
+  rows.sort((a,b) => sort==="score" ? b.score-a.score || a.age_hours-b.age_hours
+                                    : a.age_hours-b.age_hours || b.score-a.score);
+  $("#s-total").textContent = rows.length;
+  $("#list").innerHTML = rows.length ? rows.map(card).join("")
+    : '<div class="empty">没有符合条件的岗位。放宽筛选，或在 config.yaml 里调整关键词。</div>';
+}
+function card(j){
+  return `<div class="job ${j.is_new?'isnew':''}">
+    <a class="apply" href="${esc(j.url)}" target="_blank" rel="noopener">去投递 →</a>
+    <div class="jt"><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></div>
+    <div class="meta">
+      <span>🏢 ${esc(j.company)}</span><span>📍 ${esc(j.location||"—")}</span>
+      <span>🕒 ${ago(j.age_hours)}</span><span>🔗 ${esc(j.source)}</span>
+    </div>
+    <div class="tags">
+      ${j.is_new?'<span class="badge b-new">新发现</span>':''}
+      ${j.age_hours<=24?'<span class="badge b-hot">24h 内</span>':''}
+      <span class="badge b-score">匹配 ${j.score}</span>
+      ${(j.reasons||[]).slice(0,5).map(r=>`<span class="tag">${esc(r)}</span>`).join("")}
+    </div></div>`;
+}
+["q","fresh","src","sort"].forEach(id => {
+  $("#"+id).addEventListener(id==="q"?"input":"change", render);
+});
+render();
+</script></body></html>
